@@ -1,0 +1,68 @@
+<%- include('layout', { body: `
+<h2>Film Kezelő (Admin)</h2>
+
+<div class="card p-3 mb-4">
+  <h4>Új film</h4>
+  <form action="${root}/add-film" method="POST" class="row g-3">
+    <div class="col-md-4">
+      <input
+        type="text"
+        name="cim"
+        class="form-control"
+        placeholder="Cím"
+        required
+      />
+    </div>
+    <div class="col-md-2">
+      <input type="number" name="ev" class="form-control" placeholder="Év" />
+    </div>
+    <div class="col-md-2">
+      <input
+        type="number"
+        name="hossz"
+        class="form-control"
+        placeholder="Hossz"
+      />
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-success w-100">Hozzáad</button>
+    </div>
+  </form>
+</div>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Cím</th>
+      <th>Év</th>
+      <th>Művelet</th>
+    </tr>
+  </thead>
+  <tbody>
+    ${films.map(film => `
+    <tr>
+      <td>${film.id}</td>
+      <td>${film.cim}</td>
+      <td>${film.ev}</td>
+      <td>
+        <form action="${root}/update-film" method="POST" class="d-inline">
+          <input type="hidden" name="id" value="${film.id}" />
+          <input
+            type="text"
+            name="cim"
+            value="${film.cim}"
+            class="form-control-sm"
+          />
+          <button type="submit" class="btn btn-warning btn-sm">Módosít</button>
+        </form>
+        <form action="${root}/delete-film" method="POST" class="d-inline ms-2">
+          <input type="hidden" name="id" value="${film.id}" />
+          <button type="submit" class="btn btn-danger btn-sm">Törlés</button>
+        </form>
+      </td>
+    </tr>
+    `).join('')}
+  </tbody>
+</table>
+` }) %>

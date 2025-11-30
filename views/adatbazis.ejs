@@ -1,0 +1,25 @@
+<%- include('layout', { body: `
+<h2>Műsoron lévő filmek</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Film Címe</th>
+      <th>Év</th>
+      <th>Mozi Neve</th>
+      <th>Dátum</th>
+      <th>Nézők</th>
+    </tr>
+  </thead>
+  <tbody>
+    ${data.map(row => `
+    <tr>
+      <td>${row.cim}</td>
+      <td>${row.ev}</td>
+      <td>${row.nev}</td>
+      <td>${new Date(row.datum).toLocaleDateString()}</td>
+      <td>${row.nezoszam}</td>
+    </tr>
+    `).join('')}
+  </tbody>
+</table>
+` }) %>

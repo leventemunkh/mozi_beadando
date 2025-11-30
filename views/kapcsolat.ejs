@@ -1,0 +1,22 @@
+<%- include('layout', { body: `
+<h2>Írjon nekünk!</h2>
+<div class="row">
+  <div class="col-md-6">
+    <form action="${root}/kapcsolat" method="POST">
+      <div class="mb-3">
+        <label>Üzenet:</label>
+        <textarea
+          name="message"
+          class="form-control"
+          rows="5"
+          required
+        ></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Küldés</button>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <p>Küldjön üzenetet az oldal üzemeltetőjének.</p>
+  </div>
+</div>
+` }) %>

@@ -1,0 +1,23 @@
+<%- include('layout', { body: `
+<div class="p-5 bg-primary text-white rounded mb-4">
+  <h1>Üdvözöljük a Mozi Rendszerben!</h1>
+  <p>A legfrissebb filmek, mozik és vetítési időpontok egy helyen.</p>
+  ${!user ? `<a href="${root}/login" class="btn btn-light btn-lg">Belépés</a>` :
+  ''}
+</div>
+
+<div class="row">
+  <div class="col-md-4">
+    <h3>Filmek</h3>
+    <p>Böngésszen hatalmas adatbázisunkban.</p>
+  </div>
+  <div class="col-md-4">
+    <h3>Mozik</h3>
+    <p>Keresse meg a kedvenc moziját.</p>
+  </div>
+  <div class="col-md-4">
+    <h3>Közösség</h3>
+    <p>Regisztráljon az üzenetküldéshez.</p>
+  </div>
+</div>
+` }) %>

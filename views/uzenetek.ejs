@@ -1,0 +1,21 @@
+<%- include('layout', { body: `
+<h2>Beérkezett üzenetek</h2>
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>Küldő</th>
+      <th>Üzenet</th>
+      <th>Időpont</th>
+    </tr>
+  </thead>
+  <tbody>
+    ${messages.map(msg => `
+    <tr>
+      <td>${msg.sender}</td>
+      <td>${msg.content}</td>
+      <td>${new Date(msg.timestamp).toLocaleString()}</td>
+    </tr>
+    `).join('')}
+  </tbody>
+</table>
+` }) %>
